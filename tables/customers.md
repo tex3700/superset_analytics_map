@@ -48,13 +48,22 @@ shop_customer_id
 | Поле ADB | Источник / логика | Описание |
 |---|---|---|
 | `shop_customer_id` | `customer.customer_id` | ID покупателя магазина |
-| `date_added` | `customer.date_added` | Дата регистрации покупателя в магазине |
+| `date_added` | `customer.date_added` | Дата создания записи покупателя в MID |
 | `telephone` | `customer.telephone` | Телефон покупателя |
 | `firstname` | `customer.firstname` | Имя |
 | `lastname` | `customer.lastname` | Фамилия |
 | `username` | `user.username` по `customer.user_id` | Пользователь/менеджер из магазина |
 | `contact_id` | CRM `crm_contact.contact_id`, матч по нормализованному телефону | ID CRM-контакта |
 | `date_contact_added` | `crm_contact.date_added` | Дата создания CRM-контакта |
+
+Поля атрибуции предусмотрены расширением [загрузки клиентов](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid) для [датасета регистраций](../datasets/customer_registration_daily_v1.md).
+
+| Поле ADB | Источник | Описание |
+|---|---|---|
+| `registration_source` | `customer.registration_source` | `site`, `app`, `b2b` или `admin`, если источник известен |
+| `registration_method` | `customer.registration_method` | `self`, `checkout`, `manager` или `pending_phone` до завершения регистрации |
+| `registration_platform` | `customer.registration_platform` | Платформа проверенного ключа приложения, если известна |
+| `registered_at` | `customer.registered_at` | Время первого завершения регистрации, `NULL` у исторических аккаунтов и незавершённых регистраций |
 
 ## Используется в датасетах
 

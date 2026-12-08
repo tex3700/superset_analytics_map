@@ -176,6 +176,22 @@ CRM abandoned order leads + MID abandoned orders + Yandex Metrika users/goals
   -> Dashboard: Детализация по продажам и воронке лидов (id=14)
 ```
 
+## Каналы заказов и источники регистраций MID
+
+Подготовленные датасеты используют поля атрибуции из [загрузки MID → ADB](ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
+
+```text
+MID order.sales_channel / app_platform / distribution_channel
+  -> PHP cron adb.php: move_orders
+  -> adb.orders + adb.order_payment_net_v1
+  -> Superset virtual dataset: order_channel_daily_v1 (подготовлен)
+
+MID customer.registration_source / registration_method / registration_platform / registered_at
+  -> PHP cron adb.php: move_customers
+  -> adb.customers
+  -> Superset virtual dataset: customer_registration_daily_v1 (подготовлен)
+```
+
 ## Нерешенные вопросы
 
 - TODO: определить полный список источников данных.

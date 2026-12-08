@@ -1,5 +1,12 @@
 # Datasets
 
+## Каналы заказов и источники регистраций
+
+| Датасет | Статус | Назначение |
+|---|---|---|
+| [order_channel_daily_v1](./order_channel_daily_v1.md) | Подготовлен к созданию | Заказы и подтверждённая нетто-выручка по дням и каналам |
+| [customer_registration_daily_v1](./customer_registration_daily_v1.md) | Подготовлен к созданию | Завершённые регистрации по дням, источникам и методам |
+
 ## Data quality / attribution datasets
 
 | Dataset | ID | Назначение |

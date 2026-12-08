@@ -237,3 +237,9 @@ TRUNCATE -> batch INSERT
 - Большая часть таблиц пересобирается полностью через `TRUNCATE`.
 - Этапы выполнения логируются в `adb.log` через `log_stage`.
 - Для `orders.ym_uid` значение извлекается из `_ym_uid` внутри `ym_cookie`.
+
+## Атрибуция заказов и регистраций MID
+
+Подготовленное расширение загрузки добавляет перенос атрибуции из MID. `move_orders` передаёт `sales_channel`, `app_platform` и `distribution_channel` из MID `order` в `adb.orders`. `move_customers` передаёт `registration_source`, `registration_method`, `registration_platform` и `registered_at` из MID `customer` в `adb.customers`. Загрузка сохраняет исходные `NULL`.
+
+Перед первым `TRUNCATE` расширенная загрузка проверяет наличие полей в обеих базах. При ошибке `move_orders` или `move_customers` cron завершает запуск с ошибкой соответствующего этапа. Атрибуция используется в подготовленных датасетах [каналов заказов](../datasets/order_channel_daily_v1.md) и [регистраций](../datasets/customer_registration_daily_v1.md).

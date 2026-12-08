@@ -73,6 +73,14 @@ shop_order_id
 | `crm_task_status` | `crm_task_status.name` | Статус CRM-задачи |
 | `manager` | `crm_user.username` where `crm_task_grant.is_executor = 1` | Исполнитель CRM-задачи |
 
+Поля атрибуции предусмотрены расширением [загрузки заказов](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid) для [датасета каналов](../datasets/order_channel_daily_v1.md).
+
+| Поле ADB | Источник | Описание |
+|---|---|---|
+| `sales_channel` | `order.sales_channel` | `site`, `app`, `b2b`, `admin` или `NULL` |
+| `app_platform` | `order.app_platform` | Платформа проверенного ключа приложения, если известна |
+| `distribution_channel` | `order.distribution_channel` | Канал дистрибуции проверенного ключа приложения, если известен |
+
 ## Логика `_ym_uid`
 
 PHP-скрипт извлекает `_ym_uid` из поля `ym_cookie` регулярным выражением:
