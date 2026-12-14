@@ -24,4 +24,5 @@
 | [orders](orders.md) | Заказы магазина с привязкой к Яндекс.Метрике и CRM |
 | [customers](customers.md) | Аккаунты покупателей и связь с CRM-контактами |
 | [order_products](order_products.md) | Товары в заказах |
+| [device_registration_events](device_registration_events.md) | События регистрации техники и атрибуция места покупки |
 | [orders_totals](orders_totals.md) | Финансовые строки итогов заказа |

@@ -192,6 +192,24 @@ MID customer.registration_source / registration_method / registration_platform /
   -> Superset virtual dataset: customer_registration_daily_v1 (подготовлен)
 ```
 
+## Когорты регистрации техники и повторные заказы
+
+```text
+MID customer_sernum_log (registration) + order
+  -> CRM adb.php: move_device_registration_events + move_orders
+  -> adb.device_registration_events + adb.orders
+  -> Superset virtual dataset: device_customer_cohorts_v1 (id=46)
+  -> Table: Когорты клиентов по первой покупке и регистрации техники (id=132)
+
+MID registration + order + order_product + product_to_category + category + setting
+  -> CRM adb.php: move_device_registration_events + move_orders + move_order_products
+  -> adb.device_registration_events + adb.orders + adb.order_products + adb.order_payment_net_v1
+  -> Superset virtual dataset: device_customer_repeat_orders_v1 (id=47)
+  -> Table: Повторные заказы клиентов по когортам (id=133)
+```
+
+Параметры созданных таблиц и рекомендации для будущего дашборда приведены в карточках [датасета когорт](datasets/device_customer_cohorts_v1.md) и [датасета повторных заказов](datasets/device_customer_repeat_orders_v1.md).
+
 ## Нерешенные вопросы
 
 - TODO: определить полный список источников данных.

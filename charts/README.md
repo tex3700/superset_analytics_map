@@ -1,5 +1,12 @@
 # Charts
 
+## Таблицы просмотра когорт и повторных заказов
+
+| Chart ID | Чарт | Датасет |
+|---:|---|---|
+| `132` | [Когорты клиентов по первой покупке и регистрации техники](./kogorty-klientov-po-pervoy-pokupke-i-registratsii-tekhniki.md) | `device_customer_cohorts_v1` |
+| `133` | [Повторные заказы клиентов по когортам](./povtornye-zakazy-klientov-po-kogortam.md) | `device_customer_repeat_orders_v1` |
+
 ## Data quality charts
 
 | Chart ID | Chart | Dataset |

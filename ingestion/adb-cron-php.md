@@ -16,6 +16,7 @@ writes_to:
   - adb.mid_analytics_payment_reconciliation
   - adb.orders_totals
   - adb.order_products
+  - adb.device_registration_events
   - adb.customers
   - adb.customer_properties
   - adb.contact_events
@@ -82,6 +83,7 @@ move_call_tracking
 update_mart_lids
 update_ym_abandoned_orders
 update_marketplace_product_matches
+move_device_registration_events
 ```
 
 ## Таблицы, важные для Яндекс.Метрики
@@ -243,3 +245,13 @@ TRUNCATE -> batch INSERT
 Подготовленное расширение загрузки добавляет перенос атрибуции из MID. `move_orders` передаёт `sales_channel`, `app_platform` и `distribution_channel` из MID `order` в `adb.orders`. `move_customers` передаёт `registration_source`, `registration_method`, `registration_platform` и `registered_at` из MID `customer` в `adb.customers`. Загрузка сохраняет исходные `NULL`.
 
 Перед первым `TRUNCATE` расширенная загрузка проверяет наличие полей в обеих базах. При ошибке `move_orders` или `move_customers` cron завершает запуск с ошибкой соответствующего этапа. Атрибуция используется в подготовленных датасетах [каналов заказов](../datasets/order_channel_daily_v1.md) и [регистраций](../datasets/customer_registration_daily_v1.md).
+
+## Загрузка данных для когорт регистрации техники
+
+CRM-развёртывание `41c20efd9` дополнило штатный cron тремя операциями:
+
+- `move_orders()` выгружает `order.marketplace` и `order.order_status_id` в [adb.orders](../tables/orders.md).
+- `move_order_products()` выгружает `product_id` и классифицирует позиции по настройкам MID с учётом `order.store_id`. Результат — признаки `is_accessory` и `is_spare_part` в [adb.order_products](../tables/order_products.md).
+- `move_device_registration_events()` берёт записи `event_type = 'registration'` из `madeindream.customer_sernum_log`, переносит `date_added2` в `registered_at` и сохраняет [снимок событий](../tables/device_registration_events.md) одной транзакцией. При сбое чтения или вставки предыдущий снимок сохраняется.
+
+Наличие событий от 13 декабря 2026 года и заполнение полей заказов и товаров подтверждены запросами пользователя в ADB. Эти данные питают [когорты клиентов](../datasets/device_customer_cohorts_v1.md) и [повторные заказы](../datasets/device_customer_repeat_orders_v1.md).

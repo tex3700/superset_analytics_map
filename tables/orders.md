@@ -21,6 +21,8 @@ used_by_datasets:
   - con_lids_orders
   - rel_lid_orders
   - source_abadoned_orders
+  - device_customer_cohorts_v1
+  - device_customer_repeat_orders_v1
 ---
 
 ## Назначение
@@ -67,6 +69,8 @@ shop_order_id
 | `date_modified` | `order.date_modified` | Дата изменения заказа |
 | `shop_customer_id` | `order.customer_id` | ID покупателя в магазине |
 | `order_status` | `order_status.name` | Статус заказа |
+| `order_status_id` | `order.order_status_id` | Текущий код статуса заказа, по которому когорты выбирают подходящие заказы |
+| `marketplace` | `order.marketplace` | Исходное значение площадки из MID, в том числе `НЕТ` и `NULL` |
 | `telephone` | `order.telephone` | Телефон покупателя |
 | `crm_task_id` | `order.crm_task_id` | Связанная CRM-задача |
 | `total` | `order.total` | Сумма заказа из магазина |
@@ -105,6 +109,8 @@ ya_metrica_users_goals_detailed.client_id = orders.ym_uid
 | [con_lids_orders](../datasets/con_lids_orders.md) | Источник дневного количества заказов новых покупателей |
 | [rel_lid_orders](../datasets/rel_lid_orders.md) | Источник заказов новых покупателей, связанных с валидными лидами |
 | [source_abadoned_orders](../datasets/source_abadoned_orders.md) | Fallback-источник `ym_uid` по `crm_task_id + telephone` |
+| [device_customer_cohorts_v1](../datasets/device_customer_cohorts_v1.md) | Первый подходящий заказ, история прямых покупок и повторы после входа в когорту |
+| [device_customer_repeat_orders_v1](../datasets/device_customer_repeat_orders_v1.md) | Состав и каналы повторных заказов клиента |
 
 ## Особенности
 
