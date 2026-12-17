@@ -1,5 +1,11 @@
 # Charts
 
+## Активность приложения RAWMID
+
+| Chart ID | Чарт | Датасет |
+|---:|---|---|
+| `136` | [Активность приложения по дням и каналам](./aktivnost-prilozheniya-po-dnyam-i-kanalam.md) | `app_device_metrics_daily` |
+
 ## Таблицы просмотра когорт и повторных заказов
 
 | Chart ID | Чарт | Датасет |

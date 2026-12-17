@@ -17,6 +17,7 @@ writes_to:
   - adb.orders_totals
   - adb.order_products
   - adb.device_registration_events
+  - adb.app_device_metrics_daily
   - adb.customers
   - adb.customer_properties
   - adb.contact_events
@@ -84,6 +85,7 @@ update_mart_lids
 update_ym_abandoned_orders
 update_marketplace_product_matches
 move_device_registration_events
+move_app_device_metrics_daily
 ```
 
 ## Таблицы, важные для Яндекс.Метрики
@@ -255,3 +257,13 @@ CRM-развёртывание `41c20efd9` дополнило штатный cro
 - `move_device_registration_events()` берёт записи `event_type = 'registration'` из `madeindream.customer_sernum_log`, переносит `date_added2` в `registered_at` и сохраняет [снимок событий](../tables/device_registration_events.md) одной транзакцией. При сбое чтения или вставки предыдущий снимок сохраняется.
 
 Наличие событий от 13 декабря 2026 года и заполнение полей заказов и товаров подтверждены запросами пользователя в ADB. Эти данные питают [когорты клиентов](../datasets/device_customer_cohorts_v1.md) и [повторные заказы](../datasets/device_customer_repeat_orders_v1.md).
+
+## Загрузка метрик активности приложения
+
+В конце прогона `ControllerCronAdb::index()` вызывает `RawmidAppDeviceMetricsDaily::refresh()` из `www/system/library/rawmid_app_device_metrics_daily.php`. Успешный этап отмечается в `adb.log` как `move_app_device_metrics_daily`.
+
+- SQL в MID считает уникальные устройства по фактам `app_device_activity`. В общий итог `all` каждое устройство входит один раз за соответствующее окно, даже при активности в нескольких каналах.
+- История `app_api_keys` используется для определения первого наблюдаемого выпуска ключа по `(created_at, api_key_id)`. Запрос выполняется в UTC. Для каждого устройства берутся дата и канал только одного ключа.
+- Метрики вошедших аккаунтов используют `app_customer_activity` с исключением `app_test_customer`. Для запуска этого расчёта в загрузчике задаётся первый подтверждённый полный день UTC для аккаунтов. Значения публикуются в `all`.
+
+Загрузчик обрабатывает завершившиеся дни UTC, восстанавливает пропуски и пересчитывает последние три дня активности. В [adb.app_device_metrics_daily](../tables/app_device_metrics_daily.md) записываются готовые агрегаты в одной транзакции под блокировкой от параллельного запуска. Из таблицы читает [датасет № 50](../datasets/app_device_metrics_daily.md).

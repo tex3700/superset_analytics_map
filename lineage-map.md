@@ -210,6 +210,19 @@ MID registration + order + order_product + product_to_category + category + sett
 
 Параметры созданных таблиц и рекомендации для будущего дашборда приведены в карточках [датасета когорт](datasets/device_customer_cohorts_v1.md) и [датасета повторных заказов](datasets/device_customer_repeat_orders_v1.md).
 
+## Активность приложения RAWMID
+
+```text
+MID app_device_activity + app_api_keys
+MID app_customer_activity + app_test_customer для настроенного покрытия аккаунтов
+  -> агрегатные SQL-запросы в MID из CRM adb.php: move_app_device_metrics_daily
+  -> adb.app_device_metrics_daily
+  -> Superset physical dataset: app_device_metrics_daily (id=50)
+  -> Table: просмотр метрик активности приложения (id=136)
+```
+
+Определения DAU, MAU, впервые замеченных устройств и рекомендации по будущим графикам собраны в [карточке датасета](datasets/app_device_metrics_daily.md).
+
 ## Нерешенные вопросы
 
 - TODO: определить полный список источников данных.
