@@ -46,6 +46,7 @@ used_by_datasets:
 
 ```sql
 SELECT
+    COUNT(*) AS report_days,
     MAX(report_date) AS last_report_date,
     MIN(CASE WHEN dau_devices IS NOT NULL THEN report_date END) AS first_dau_date,
     MIN(CASE WHEN mau_30_devices IS NOT NULL THEN report_date END) AS first_mau_date,
@@ -64,3 +65,9 @@ HAVING SUM(CASE WHEN distribution_channel = 'all' THEN 1 ELSE 0 END) <> 1
     OR SUM(CASE WHEN distribution_channel = 'all' THEN new_devices ELSE 0 END)
     <> SUM(CASE WHEN distribution_channel <> 'all' THEN new_devices ELSE 0 END);
 ```
+
+## Результат первой сверки в ADB
+
+В проверенном снимке от `2026-12-19 23:38:55` UTC было 315 отчётных дат в строках `all`. Последняя дата снимка и первая дата со значением DAU — `2026-12-18`. MAU оставался `NULL` до накопления полного 30-дневного окна. Контроль строк `all` и суммы впервые замеченных устройств по каналам вернул пустой результат.
+
+На момент записи снимка 19 декабря ещё продолжалось по UTC. После штатного прогона 20 декабря в 06:30 МСК ожидается отчёт за `2026-12-19` и более позднее значение `loaded_at_utc`. Для проверки этого прогона используются метки `move_app_device_metrics_daily` и `done` в `adb.log`.
