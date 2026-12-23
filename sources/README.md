@@ -1,5 +1,7 @@
 # Sources
 
+- [YouTube Analytics — RAWMID](./youtube-analytics.md)
+
 В этой папке описываем первичные источники данных.
 
 Источник отвечает на вопросы:

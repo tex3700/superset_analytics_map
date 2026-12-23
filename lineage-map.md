@@ -221,7 +221,22 @@ Yandex Metrika 19444381: six daily goal reaches
   -> metrika_goal_daily_v1 (id=51) -> charts 137, 147, 151
 ```
 
-Все шесть датасетов показаны на опубликованном [дашборде № 17](dashboards/rawmid-zakazy-registratsii-i-tseli-prilozheniya.md). В карточке панели зафиксированы 15 чартов, области фильтров и результаты контрольной сверки MID и Метрики.
+Шесть датасетов MID и Метрики показаны в 15 чартах на опубликованном [дашборде № 17](dashboards/rawmid-zakazy-registratsii-i-tseli-prilozheniya.md).
+
+## YouTube — RAWMID
+
+```text
+YouTube Analytics API @rawmid + YouTube Data API videos.list
+  -> n8n RAWMID — YouTube Analytics → ADB
+  -> adb.youtube_analytics_fact + adb.youtube_video_dictionary
+  -> youtube_channel_daily_v1 (id=56) -> chart 152
+  -> youtube_traffic_daily_v1 (id=57) -> chart 153
+  -> youtube_country_period_v1 (id=58) -> chart 154
+  -> youtube_top_videos_period_v1 (id=59) -> chart 155
+  -> dashboard 17
+```
+
+[Загрузка YouTube](ingestion/rawmid-youtube-analytics-daily.md) пишет статусы в `adb.marketing_analytics_load_run`. На панели фильтр «Период YouTube (PT)» охватывает дневные чарты № 152 и 153. Страны и топ отображают последний доступный интервал каждого отчёта.
 
 ## Когорты регистрации техники и повторные заказы
 

@@ -1,5 +1,14 @@
 # Datasets
 
+## YouTube — RAWMID
+
+| Датасет | ID | Назначение |
+|---|---:|---|
+| [youtube_channel_daily_v1](./youtube_channel_daily_v1.md) | `56` | Просмотры и время просмотра канала по дням YouTube |
+| [youtube_traffic_daily_v1](./youtube_traffic_daily_v1.md) | `57` | Просмотры и минуты по дню и источнику трафика |
+| [youtube_country_period_v1](./youtube_country_period_v1.md) | `58` | География просмотров за последний сохранённый интервал |
+| [youtube_top_videos_period_v1](./youtube_top_videos_period_v1.md) | `59` | До 200 роликов за последний сохранённый интервал |
+
 ## Активность приложения RAWMID
 
 | Датасет | ID | Назначение |

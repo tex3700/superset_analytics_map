@@ -1,5 +1,12 @@
 # ADB Tables
 
+## YouTube — RAWMID
+
+| Таблица | Назначение |
+|---|---|
+| [youtube_analytics_fact](./youtube_analytics_fact.md) | Дневная динамика и трафик, страны и топ роликов за периоды |
+| [youtube_video_dictionary](./youtube_video_dictionary.md) | Названия и даты публикации роликов |
+
 ## Data quality tables
 
 | Таблица | Назначение |

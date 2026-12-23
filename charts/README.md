@@ -1,5 +1,14 @@
 # Charts
 
+## YouTube — RAWMID
+
+| Chart ID | Чарт | Датасет |
+|---:|---|---|
+| `152` | [Просмотры и время просмотра YouTube по дням, мин](./youtube-channel-daily.md) | `youtube_channel_daily_v1` |
+| `153` | [Источники трафика YouTube по дням](./youtube-traffic-daily.md) | `youtube_traffic_daily_v1` |
+| `154` | [Просмотры YouTube по странам](./youtube-country-period.md) | `youtube_country_period_v1` |
+| `155` | [Топ роликов YouTube по просмотрам](./youtube-top-videos-period.md) | `youtube_top_videos_period_v1` |
+
 ## Активность приложения RAWMID
 
 | Chart ID | Чарт | Датасет |
