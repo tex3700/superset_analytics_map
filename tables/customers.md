@@ -14,6 +14,7 @@ source_tables:
 used_by_datasets:
   - mart_lid_orders
   - rel_lid_orders
+  - customer_record_created_daily_v1
 ---
 
 ## Назначение
@@ -49,6 +50,7 @@ shop_customer_id
 |---|---|---|
 | `shop_customer_id` | `customer.customer_id` | ID покупателя магазина |
 | `date_added` | `customer.date_added` | Дата создания записи покупателя в MID |
+| `registered` | `customer.registered` | Исторический признак источника созданной записи |
 | `telephone` | `customer.telephone` | Телефон покупателя |
 | `firstname` | `customer.firstname` | Имя |
 | `lastname` | `customer.lastname` | Фамилия |

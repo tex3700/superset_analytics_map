@@ -18,6 +18,7 @@ writes_to:
   - adb.order_products
   - adb.device_registration_events
   - adb.app_device_metrics_daily
+  - adb.customer_sernum_daily
   - adb.customers
   - adb.customer_properties
   - adb.contact_events
@@ -86,6 +87,7 @@ update_ym_abandoned_orders
 update_marketplace_product_matches
 move_device_registration_events
 move_app_device_metrics_daily
+move_customer_sernum_daily
 ```
 
 ## Таблицы, важные для Яндекс.Метрики
@@ -244,9 +246,11 @@ TRUNCATE -> batch INSERT
 
 ## Атрибуция заказов и регистраций MID
 
-Подготовленное расширение загрузки добавляет перенос атрибуции из MID. `move_orders` передаёт `sales_channel`, `app_platform` и `distribution_channel` из MID `order` в `adb.orders`. `move_customers` передаёт `registration_source`, `registration_method`, `registration_platform` и `registered_at` из MID `customer` в `adb.customers`. Загрузка сохраняет исходные `NULL`.
+`move_orders` передаёт `store_id`, `sales_channel`, `app_platform` и `distribution_channel` из MID `order` в `adb.orders`. `move_customers` передаёт `registered`, `registration_source`, `registration_method`, `registration_platform` и `registered_at` из MID `customer` в `adb.customers`. Загрузка сохраняет исходные `NULL`.
 
-Перед первым `TRUNCATE` расширенная загрузка проверяет наличие полей в обеих базах. При ошибке `move_orders` или `move_customers` cron завершает запуск с ошибкой соответствующего этапа. Атрибуция используется в подготовленных датасетах [каналов заказов](../datasets/order_channel_daily_v1.md) и [регистраций](../datasets/customer_registration_daily_v1.md).
+Перед первым `TRUNCATE` загрузка проверяет наличие полей в обеих базах. При ошибке `move_orders` или `move_customers` cron завершает запуск с ошибкой соответствующего этапа. Атрибуция используется в датасетах [каналов заказов № 44](../datasets/order_channel_daily_v1.md) и [завершённых регистраций № 45](../datasets/customer_registration_daily_v1.md).
+
+В первой проверенной ночной загрузке новой атрибуции за 15 декабря витрины `0`, `1` и `2` имели 13, 2 и 2 заказа в периметре фильтров. Два заказа приложения относятся к витрине `0`. За 18 декабря по источнику `Site` подтверждены 27 созданных записей, из них 16 без `registered_at`. По источнику `Mobile APP` — две записи, одна без `registered_at`. Поля используют датасеты [заказов № 52](../datasets/marketing_order_attribution_daily_v1.md) и [созданных записей № 53](../datasets/customer_record_created_daily_v1.md).
 
 ## Загрузка данных для когорт регистрации техники
 
@@ -267,3 +271,7 @@ CRM-развёртывание `41c20efd9` дополнило штатный cro
 - Метрики вошедших аккаунтов используют `app_customer_activity` с исключением `app_test_customer`. Для запуска этого расчёта в загрузчике задаётся первый подтверждённый полный день UTC для аккаунтов. Значения публикуются в `all`.
 
 Загрузчик обрабатывает завершившиеся дни UTC, восстанавливает пропуски и пересчитывает последние три дня активности. В [adb.app_device_metrics_daily](../tables/app_device_metrics_daily.md) записываются готовые агрегаты в одной транзакции под блокировкой от параллельного запуска. Из таблицы читает [датасет № 50](../datasets/app_device_metrics_daily.md).
+
+## Загрузка карточек техники
+
+После метрик активности `move_customer_sernum_daily()` читает карточки MID `customer_sernum` при `who_add = 'ЛК'`, группирует их по `DATE(date_added)` и нормализованному `registration_source`. Этап атомарно заменяет [дневной снимок ADB](../tables/customer_sernum_daily.md) под именованной блокировкой. В `adb.log` успешная запись отмечается как `move_customer_sernum_daily`.

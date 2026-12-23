@@ -3,16 +3,17 @@
 ---
 type: dataset
 name: customer_registration_daily_v1
-status: prepared
+superset_dataset_id: 45
 superset_type: virtual
 database: ADB
 schema: adb
 depends_on:
   - adb.customers
-used_by_charts: []
+used_by_charts:
+  - marketing-completed-registrations-daily
 ---
 
-Виртуальный датасет подготовлен к созданию в Superset. Источник атрибуции — [перенос клиентов из MID в ADB](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
+Действующий виртуальный датасет № 45 в Superset. Источник атрибуции — [перенос клиентов из MID в ADB](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid). Завершённые регистрации показаны в [чарте № 149](../charts/marketing-completed-registrations-daily.md) на [дашборде № 17](../dashboards/rawmid-zakazy-registratsii-i-tseli-prilozheniya.md).
 
 ## Правила расчёта
 
@@ -40,4 +41,4 @@ GROUP BY
 
 ## Уровень детализации и метрика
 
-Строка соответствует дню завершения регистрации, источнику, методу и платформе. Метрика `registrations_count` в Superset имеет выражение `SUM(registrations_count)`.
+Строка соответствует дню завершения регистрации, источнику, методу и платформе. В редакторе датасета на вкладке **Metrics** сохранена метрика `registrations_count` с выражением `SUM(registrations_count)`. Superset использует её во внешнем `SELECT`, чтобы сложить группы методов и платформ в дневные итоги по источнику. После исправления выражения запрос чарта снова выполняется.

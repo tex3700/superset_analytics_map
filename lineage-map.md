@@ -178,19 +178,50 @@ CRM abandoned order leads + MID abandoned orders + Yandex Metrika users/goals
 
 ## Каналы заказов и источники регистраций MID
 
-Подготовленные датасеты используют поля атрибуции из [загрузки MID → ADB](ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
+Датасеты № 44 и № 45 используют поля атрибуции из [загрузки MID → ADB](ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
 
 ```text
 MID order.sales_channel / app_platform / distribution_channel
   -> PHP cron adb.php: move_orders
   -> adb.orders + adb.order_payment_net_v1
-  -> Superset virtual dataset: order_channel_daily_v1 (подготовлен)
+  -> Superset virtual dataset: order_channel_daily_v1 (id=44)
 
 MID customer.registration_source / registration_method / registration_platform / registered_at
   -> PHP cron adb.php: move_customers
   -> adb.customers
-  -> Superset virtual dataset: customer_registration_daily_v1 (подготовлен)
+  -> Superset virtual dataset: customer_registration_daily_v1 (id=45)
 ```
+
+## Заказы, регистрации и цели приложения RAWMID
+
+```text
+MID order: store_id / sales_channel / app_platform / distribution_channel
+  -> CRM move_orders -> adb.orders
+  -> marketing_order_attribution_daily_v1 (id=52) -> charts 138, 142, 143, 144, 148
+
+MID customer: date_added / registered
+  -> CRM move_customers -> adb.customers
+  -> customer_record_created_daily_v1 (id=53) -> charts 139, 145
+
+MID customer: registered_at / registration_source / registration_method / registration_platform
+  -> CRM move_customers -> adb.customers
+  -> customer_registration_daily_v1 (id=45) -> chart 149
+
+MID customer_sernum: date_added / registration_source
+  -> CRM move_customer_sernum_daily -> adb.customer_sernum_daily
+  -> customer_sernum_card_daily_v1 (id=54) -> charts 140, 146
+
+MID customer_sernum_log: date_added2 / registration_source
+  -> CRM move_device_registration_events -> adb.device_registration_events
+  -> device_registration_event_daily_v1 (id=55) -> charts 141, 150
+
+Yandex Metrika 19444381: six daily goal reaches
+  -> n8n RAWMID — дневные достижения целей Метрики
+  -> adb.metrika_goal_daily + adb.metrika_goal_dictionary
+  -> metrika_goal_daily_v1 (id=51) -> charts 137, 147, 151
+```
+
+Все шесть датасетов показаны на опубликованном [дашборде № 17](dashboards/rawmid-zakazy-registratsii-i-tseli-prilozheniya.md). В карточке панели зафиксированы 15 чартов, области фильтров и результаты контрольной сверки MID и Метрики.
 
 ## Когорты регистрации техники и повторные заказы
 

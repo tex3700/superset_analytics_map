@@ -6,6 +6,26 @@
 |---:|---|---|
 | `136` | [Активность приложения по дням и каналам](./aktivnost-prilozheniya-po-dnyam-i-kanalam.md) | `app_device_metrics_daily` |
 
+## Заказы, регистрации и цели приложения
+
+| Chart ID | Чарт | Датасет |
+|---:|---|---|
+| `137` | [Достижения целей приложения в Метрике по дням](./marketing-app-goal-reaches.md) | `metrika_goal_daily_v1` |
+| `138` | [Заказы по каналам, витринам и дням](./marketing-orders-by-channel.md) | `marketing_order_attribution_daily_v1` |
+| `139` | [Созданные записи клиентов по источникам и дням](./marketing-created-customer-records.md) | `customer_record_created_daily_v1` |
+| `140` | [Карточки техники по источникам и дням](./marketing-registered-device-cards.md) | `customer_sernum_card_daily_v1` |
+| `141` | [События регистрации техники по источникам и дням](./marketing-device-registration-events.md) | `device_registration_event_daily_v1` |
+| `142` | [Заказы приложения по дням](./marketing-app-orders-daily.md) | `marketing_order_attribution_daily_v1` |
+| `143` | [Доли приложения и полнота атрибуции](./marketing-app-order-shares-and-coverage.md) | `marketing_order_attribution_daily_v1` |
+| `144` | [Вклад платформ приложения в общее число заказов](./marketing-app-platform-order-share.md) | `marketing_order_attribution_daily_v1` |
+| `145` | [Созданные записи клиентов по дням](./marketing-created-customer-records-daily.md) | `customer_record_created_daily_v1` |
+| `146` | [Карточки техники по дням](./marketing-registered-device-cards-daily.md) | `customer_sernum_card_daily_v1` |
+| `147` | [Достижения целей приложения по дням](./marketing-app-goal-trends.md) | `metrika_goal_daily_v1` |
+| `148` | [Вклад каналов дистрибуции в заказы](./marketing-app-distribution-order-share.md) | `marketing_order_attribution_daily_v1` |
+| `149` | [Завершённые регистрации по источникам](./marketing-completed-registrations-daily.md) | `customer_registration_daily_v1` |
+| `150` | [События регистрации техники по дням](./marketing-device-registration-events-daily.md) | `device_registration_event_daily_v1` |
+| `151` | [Достижения целей за выбранный период](./marketing-app-goal-period-totals.md) | `metrika_goal_daily_v1` |
+
 ## Таблицы просмотра когорт и повторных заказов
 
 | Chart ID | Чарт | Датасет |

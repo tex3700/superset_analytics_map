@@ -23,6 +23,7 @@ used_by_datasets:
   - source_abadoned_orders
   - device_customer_cohorts_v1
   - device_customer_repeat_orders_v1
+  - marketing_order_attribution_daily_v1
 ---
 
 ## Назначение
@@ -66,6 +67,7 @@ shop_order_id
 | `shop_order_id` | `order.order_id` | ID заказа интернет-магазина |
 | `ym_uid` | `_ym_uid` из `order.ym_cookie` | ClientID Яндекс.Метрики для атрибуции заказа |
 | `date_added` | `order.date_added` | Дата создания заказа |
+| `store_id` | `order.store_id` | Витрина магазина. Значение `NULL` сохраняется. |
 | `date_modified` | `order.date_modified` | Дата изменения заказа |
 | `shop_customer_id` | `order.customer_id` | ID покупателя в магазине |
 | `order_status` | `order_status.name` | Статус заказа |

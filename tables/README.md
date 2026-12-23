@@ -25,5 +25,7 @@
 | [customers](customers.md) | Аккаунты покупателей и связь с CRM-контактами |
 | [order_products](order_products.md) | Товары в заказах |
 | [device_registration_events](device_registration_events.md) | События регистрации техники и атрибуция места покупки |
+| [customer_sernum_daily](customer_sernum_daily.md) | Дневной снимок карточек техники по источникам |
+| [metrika_goal_daily](metrika_goal_daily.md) | Дневные достижения целей, справочник целей и журнал загрузки |
 | [app_device_metrics_daily](app_device_metrics_daily.md) | Дневные агрегаты активности приложения и впервые замеченных устройств |
 | [orders_totals](orders_totals.md) | Финансовые строки итогов заказа |

@@ -3,7 +3,7 @@
 ---
 type: dataset
 name: order_channel_daily_v1
-status: prepared
+superset_dataset_id: 44
 superset_type: virtual
 database: ADB
 schema: adb
@@ -13,7 +13,7 @@ depends_on:
 used_by_charts: []
 ---
 
-Виртуальный датасет подготовлен к созданию в Superset. Источник атрибуции — [перенос заказов из MID в ADB](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
+Действующий виртуальный датасет № 44 в Superset. Источник атрибуции — [перенос заказов из MID в ADB](../ingestion/adb-cron-php.md#атрибуция-заказов-и-регистраций-mid).
 
 ## Правила расчёта
 

@@ -7,6 +7,7 @@
 | [ADB cron PHP](./adb-cron-php.md) | PHP cron | Перенос и пересборка таблиц ADB из MID / CRM |
 | [Advertisings stats](./advertisings-stats.md) | n8n | Загрузка расходов и целей рекламных кампаний |
 | [Yandex metrica stats UTM and Users](./yandex-metrica-stats-utm-and-users.md) | n8n | Загрузка данных Яндекс.Метрики |
+| [RAWMID — дневные достижения целей Метрики](./rawmid-metrika-goals-daily.md) | n8n | Пересчёт достижений шести целей приложения за семь дней |
 | [Analytics data quality](./analytics-data-quality.md) | n8n | Ежедневное заполнение `adb.analytics_data_quality_daily` |
 | [Payment measurement v2](./payment-measurement-v2.md) | PHP cron | Перенос payment outbox/reconciliation из MID в ADB |
 | [Refund/cancel v1](./refund-cancel-v1.md) | PHP cron | Перенос refund/cancel events из MID в ADB и основа net paid слоя |

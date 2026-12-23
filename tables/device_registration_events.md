@@ -12,6 +12,7 @@ source_tables:
 used_by_datasets:
   - device_customer_cohorts_v1
   - device_customer_repeat_orders_v1
+  - device_registration_event_daily_v1
 ---
 
 ## Назначение и обновление

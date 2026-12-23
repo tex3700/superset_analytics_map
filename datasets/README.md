@@ -15,10 +15,15 @@
 
 ## Каналы заказов и источники регистраций
 
-| Датасет | Статус | Назначение |
-|---|---|---|
-| [order_channel_daily_v1](./order_channel_daily_v1.md) | Подготовлен к созданию | Заказы и подтверждённая нетто-выручка по дням и каналам |
-| [customer_registration_daily_v1](./customer_registration_daily_v1.md) | Подготовлен к созданию | Завершённые регистрации по дням, источникам и методам |
+| Датасет | ID | Назначение |
+|---|---:|---|
+| [order_channel_daily_v1](./order_channel_daily_v1.md) | `44` | Заказы и подтверждённая нетто-выручка по дням и каналам |
+| [customer_registration_daily_v1](./customer_registration_daily_v1.md) | `45` | Завершённые регистрации по дням, источникам и методам |
+| [marketing_order_attribution_daily_v1](./marketing_order_attribution_daily_v1.md) | `52` | Заказы по витринам и каналам, доли приложения и вклады платформ |
+| [customer_record_created_daily_v1](./customer_record_created_daily_v1.md) | `53` | Создание клиентских записей по дням и источникам |
+| [customer_sernum_card_daily_v1](./customer_sernum_card_daily_v1.md) | `54` | Карточки техники по дням и источникам |
+| [device_registration_event_daily_v1](./device_registration_event_daily_v1.md) | `55` | События регистрации техники по дням и источникам |
+| [metrika_goal_daily_v1](./metrika_goal_daily_v1.md) | `51` | Достижения шести целей приложения в Метрике по дням |
 
 ## Data quality / attribution datasets
 
