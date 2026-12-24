@@ -240,7 +240,11 @@ YouTube Analytics API @rawmid + YouTube Data API videos.list
 
 ## Дневной срез приложения RAWMID
 
-MID → [workflow RAWMID App Daily Snapshot](ingestion/rawmid-app-daily-snapshot.md) → [adb.rawmid_app_daily_snapshot](tables/rawmid_app_daily_snapshot.md). Срез проверен до 23 декабря 2026 года UTC. Его планируется вывести вместе с агрегатами устройств на [дашборде № 19](dashboards/rawmid-app-club-advisors-feed.md).
+MID → [workflow RAWMID App Daily Snapshot](ingestion/rawmid-app-daily-snapshot.md) → [adb.rawmid_app_daily_snapshot](tables/rawmid_app_daily_snapshot.md) → [датасет № 60](datasets/rawmid_app_daily_snapshot_v1.md) → [таблица № 156](charts/rawmid-app-snapshot-overview.md) и графики № 159–166 → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). В контрольной сверке есть снимок за 23 декабря 2026 года UTC.
+
+MID `oc_ai_advisor_v3_turn` → [этап `move_advisor_v3_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-метрик-советников-v3) → [`adb.advisor_v3_daily`](tables/advisor_v3_daily.md) → [датасет № 61](datasets/advisor_v3_daily.md) → [ходы № 167](charts/advisor-v3-committed-turns.md) и [дневные диалоги № 168](charts/advisor-v3-distinct-dialogs-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Первая сверка переноса ожидает штатного cron.
+
+MID `customer` → [этап `move_club_members_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-численности-клуба) → [`adb.club_members_daily`](tables/club_members_daily.md) → [датасет № 62](datasets/club_members_daily.md) → [чарт № 169](charts/club-members-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Дата первой строки ожидает сверки после штатного cron.
 
 ## Когорты регистрации техники и повторные заказы
 
@@ -271,7 +275,7 @@ MID app_customer_activity + app_test_customer для настроенного п
   -> Table: просмотр метрик активности приложения (id=136)
 ```
 
-Определения DAU, MAU, впервые замеченных устройств и рекомендации по будущим графикам собраны в [карточке датасета](datasets/app_device_metrics_daily.md).
+Из датасета № 50 на [дашборде № 19](dashboards/rawmid-app-club-advisors-feed.md) построены [DAU и MAU устройств № 157](charts/rawmid-app-device-dau-mau.md) и [впервые замеченные устройства по каналам № 158](charts/rawmid-app-new-devices-by-channel.md). Определения метрик собраны в [карточке датасета](datasets/app_device_metrics_daily.md).
 
 ## Нерешенные вопросы
 

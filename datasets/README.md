@@ -14,6 +14,9 @@
 | Датасет | ID | Назначение |
 |---|---:|---|
 | [app_device_metrics_daily](./app_device_metrics_daily.md) | `50` | DAU, MAU за 30 дней и впервые замеченные устройства по дням UTC и каналам дистрибуции |
+| [rawmid_app_daily_snapshot_v1](./rawmid_app_daily_snapshot_v1.md) | `60` | Дневные снимки ключей, аккаунтов, Клуба, Шефа, V3 и ленты |
+| [advisor_v3_daily](./advisor_v3_daily.md) | `61` | Завершённые ходы и дневные уникальные диалоги по советникам V3 |
+| [club_members_daily](./club_members_daily.md) | `62` | Общее число и действующие участники Клуба на дату замера UTC |
 
 ## Когорты регистрации техники и повторные заказы
 

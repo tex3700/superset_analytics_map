@@ -14,6 +14,20 @@
 | Chart ID | Чарт | Датасет |
 |---:|---|---|
 | `136` | [Активность приложения по дням и каналам](./aktivnost-prilozheniya-po-dnyam-i-kanalam.md) | `app_device_metrics_daily` |
+| `156` | [Общая статистика среза приложения](./rawmid-app-snapshot-overview.md) | `rawmid_app_daily_snapshot_v1` |
+| `157` | [DAU и MAU устройств](./rawmid-app-device-dau-mau.md) | `app_device_metrics_daily` |
+| `158` | [Впервые замеченные устройства по каналам](./rawmid-app-new-devices-by-channel.md) | `app_device_metrics_daily` |
+| `159` | [Активные ключи приложения](./rawmid-app-active-keys.md) | `rawmid_app_daily_snapshot_v1` |
+| `160` | [Активные аккаунты приложения](./rawmid-app-active-customers.md) | `rawmid_app_daily_snapshot_v1` |
+| `161` | [Действующие участники Клуба](./rawmid-app-club-active-members.md) | `rawmid_app_daily_snapshot_v1` |
+| `162` | [Успешные сборки Шефа по дням](./rawmid-app-chef-recipe-builds.md) | `rawmid_app_daily_snapshot_v1` |
+| `163` | [Уникальные диалоги советников V3 по дням](./rawmid-app-advisor-v3-dialogs.md) | `rawmid_app_daily_snapshot_v1` |
+| `164` | [Накопительные счётчики нативных постов](./rawmid-app-feed-cumulative.md) | `rawmid_app_daily_snapshot_v1` |
+| `165` | [Изменение счётчиков ленты между замерами](./rawmid-app-feed-counter-changes.md) | `rawmid_app_daily_snapshot_v1` |
+| `166` | [Открытия ленты по типам материалов](./rawmid-app-feed-opens-by-type.md) | `rawmid_app_daily_snapshot_v1` |
+| `167` | [Завершённые ходы V3](./advisor-v3-committed-turns.md) | `advisor_v3_daily` |
+| `168` | [Уникальные диалоги V3 за день](./advisor-v3-distinct-dialogs-daily.md) | `advisor_v3_daily` |
+| `169` | [Численность Клуба по дням](./club-members-daily.md) | `club_members_daily` |
 
 ## Заказы, регистрации и цели приложения
 

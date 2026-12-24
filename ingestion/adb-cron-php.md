@@ -19,6 +19,9 @@ writes_to:
   - adb.device_registration_events
   - adb.app_device_metrics_daily
   - adb.customer_sernum_daily
+  - adb.advisor_v3_daily
+  - adb.advisor_v3_daily_load_state
+  - adb.club_members_daily
   - adb.customers
   - adb.customer_properties
   - adb.contact_events
@@ -88,6 +91,8 @@ update_marketplace_product_matches
 move_device_registration_events
 move_app_device_metrics_daily
 move_customer_sernum_daily
+move_advisor_v3_daily
+move_club_members_daily
 ```
 
 ## Таблицы, важные для Яндекс.Метрики
@@ -275,3 +280,13 @@ CRM-развёртывание `41c20efd9` дополнило штатный cro
 ## Загрузка карточек техники
 
 После метрик активности `move_customer_sernum_daily()` читает карточки MID `customer_sernum` при `who_add = 'ЛК'`, группирует их по `DATE(date_added)` и нормализованному `registration_source`. Этап атомарно заменяет [дневной снимок ADB](../tables/customer_sernum_daily.md) под именованной блокировкой. В `adb.log` успешная запись отмечается как `move_customer_sernum_daily`.
+
+## Загрузка метрик советников V3
+
+`move_advisor_v3_daily()` читает агрегаты завершённых ходов V3 по UTC-дню и советнику из MID. Первый прогон берёт доступную историю за завершённые сутки. Последующие прогоны обновляют 14 последних завершённых дней UTC и пропущенные дни при более длинном перерыве, если исходные данные доступны в MID.
+
+Под именованной блокировкой этап заменяет окно в [`adb.advisor_v3_daily`](../tables/advisor_v3_daily.md) и обновляет `adb.advisor_v3_daily_load_state` в той же транзакции. Успешный прогон отмечается `stage: move_advisor_v3_daily` перед `stage: done`. Этап выложен, сверка первого фактического наполнения ожидает штатного запуска.
+
+## Загрузка численности Клуба
+
+`move_club_members_daily()` одним запросом читает из MID дату и время замера UTC, общее число участников Клуба и число действующих. [Таблица `adb.club_members_daily`](../tables/club_members_daily.md) хранит последний замер за каждые UTC-сутки. Успешный этап отмечается в `adb.log` как `stage: move_club_members_daily`. Правка выложена, проверка первой записи ожидает штатного запуска.

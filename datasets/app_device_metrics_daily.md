@@ -12,6 +12,8 @@ depends_on:
   - adb.app_device_metrics_daily
 used_by_charts:
   - aktivnost-prilozheniya-po-dnyam-i-kanalam
+  - rawmid-app-device-dau-mau
+  - rawmid-app-new-devices-by-channel
 ---
 
 ## Назначение
@@ -38,21 +40,23 @@ used_by_charts:
 
 Агрегаты `MAX` для активности используются на дневной гранулярности с одним каналом в каждой точке графика. За период крупнее дня MAU берётся на последнюю доступную дату периода. `new_devices` можно суммировать по датам и по каналам, исключив `all` из разбивки. Для общего итога используется только `all`.
 
-## Созданный чарт
+## Созданные чарты
 
 | Чарт | ID | Что показывает |
 |---|---:|---|
 | [Активность приложения по дням и каналам](../charts/aktivnost-prilozheniya-po-dnyam-i-kanalam.md) | `136` | Табличный просмотр всех полей физического датасета |
+| [DAU и MAU устройств](../charts/rawmid-app-device-dau-mau.md) | `157` | Дневные DAU и MAU, только итоговый канал `all` |
+| [Впервые замеченные устройства по каналам](../charts/rawmid-app-new-devices-by-channel.md) | `158` | Дневное число устройств по каналу первой выдачи ключа |
+
+Графики № 157 и 158 находятся на [дашборде № 19](../dashboards/rawmid-app-club-advisors-feed.md) и используют фильтр **«Период (UTC)»**.
 
 ## Рекомендуемые чарты
 
-Предлагаемое место — отдельный дашборд **«Активность приложения RAWMID»**.
+Дополнительные графики можно разместить на дашборде № 19.
 
 | Чарт | Тип | Настройка |
 |---|---|---|
-| DAU и MAU приложения | Time-series Line Chart | Ось `report_date`, гранулярность **Day**, метрики `dau_devices` и `mau_30_devices`, фильтр `distribution_channel = all` |
 | Активность по каналам дистрибуции | Time-series Line Chart | Ось `report_date`, гранулярность **Day**, разбивка по `distribution_channel`, фильтр `distribution_channel <> all`. `unknown` виден отдельно. |
-| Впервые замеченные устройства по каналам | Time-series Bar Chart | Ось `report_date`, гранулярность **Day**, метрика `new_devices`, разбивка по `distribution_channel`, фильтр `distribution_channel <> all` |
 | Впервые замеченные устройства за период | Big Number Total | Метрика `new_devices`, выбранный период и `distribution_channel = all` |
 
 ## Сверка данных
