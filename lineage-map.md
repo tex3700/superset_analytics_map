@@ -233,10 +233,14 @@ YouTube Analytics API @rawmid + YouTube Data API videos.list
   -> youtube_traffic_daily_v1 (id=57) -> chart 153
   -> youtube_country_period_v1 (id=58) -> chart 154
   -> youtube_top_videos_period_v1 (id=59) -> chart 155
-  -> dashboard 17
+  -> dashboard 18
 ```
 
-[Загрузка YouTube](ingestion/rawmid-youtube-analytics-daily.md) пишет статусы в `adb.marketing_analytics_load_run`. На панели фильтр «Период YouTube (PT)» охватывает дневные чарты № 152 и 153. Страны и топ отображают последний доступный интервал каждого отчёта.
+[Загрузка YouTube](ingestion/rawmid-youtube-analytics-daily.md) пишет статусы в `adb.marketing_analytics_load_run`. На [дашборде № 18](dashboards/youtube-rawmid.md) фильтр «Период YouTube (PT)» охватывает дневные чарты № 152 и 153. Страны и топ отображают последний доступный интервал каждого отчёта.
+
+## Дневной срез приложения RAWMID
+
+MID → [workflow RAWMID App Daily Snapshot](ingestion/rawmid-app-daily-snapshot.md) → [adb.rawmid_app_daily_snapshot](tables/rawmid_app_daily_snapshot.md). Срез проверен до 23 декабря 2026 года UTC. Его планируется вывести вместе с агрегатами устройств на [дашборде № 19](dashboards/rawmid-app-club-advisors-feed.md).
 
 ## Когорты регистрации техники и повторные заказы
 

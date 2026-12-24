@@ -5,7 +5,9 @@
 | Dashboard ID | Dashboard | Назначение |
 |---:|---|---|
 | `16` | [Качество данных аналитики](./kachestvo-dannyh-analitiki.md) | Контроль качества attribution и полноты данных за rolling window 90 дней |
-| `17` | [RAWMID — заказы, регистрации и цели приложения, YouTube](./rawmid-zakazy-registratsii-i-tseli-prilozheniya.md) | Опубликован. 19 чартов по MID, Метрике и YouTube. |
+| `17` | [RAWMID — заказы, регистрации и цели приложения](./rawmid-zakazy-registratsii-i-tseli-prilozheniya.md) | 15 чартов по MID и Яндекс Метрике. |
+| `18` | [YouTube — @rawmid](./youtube-rawmid.md) | Четыре чарта YouTube и фильтр отчётных дат по тихоокеанскому календарю. |
+| `19` | [RAWMID — приложение, Клуб, советники и лента](./rawmid-app-club-advisors-feed.md) | Панель создана, чарты планируются. |
 
 В этой папке описываем дашборды Superset.
 

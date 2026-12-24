@@ -16,6 +16,12 @@
 | [mid_analytics_payment_reconciliation](./mid_analytics_payment_reconciliation.md) | ADB-зеркало payment reconciliation из MID/madeindream |
 | [mid_analytics_refund_event](./mid_analytics_refund_event.md) | ADB-зеркало refund/cancel events из MID/madeindream |
 
+## Приложение RAWMID
+
+| Таблица | Назначение |
+|---|---|
+| [rawmid_app_daily_snapshot](./rawmid_app_daily_snapshot.md) | Активность ключей и аккаунтов, Клуб, Шеф, V3 и лента по дням UTC |
+
 В этой папке описываем физические таблицы ADB, которые используются несколькими Superset-датасетами.
 
 Такие таблицы лучше документировать отдельно, чтобы:

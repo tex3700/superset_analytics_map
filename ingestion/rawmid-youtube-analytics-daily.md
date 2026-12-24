@@ -29,4 +29,4 @@ writes_to:
 | `country_period` | 22 | 31 835 | 25 169 |
 | `top_video_period` | 200 | 33 333 | 27 584 |
 
-[Факты YouTube](../tables/youtube_analytics_fact.md) · [Справочник видео](../tables/youtube_video_dictionary.md) · [Дашборд № 17](../dashboards/rawmid-zakazy-registratsii-i-tseli-prilozheniya.md)
+[Факты YouTube](../tables/youtube_analytics_fact.md) · [Справочник видео](../tables/youtube_video_dictionary.md) · [Дашборд № 18](../dashboards/youtube-rawmid.md)
