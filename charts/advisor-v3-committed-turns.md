@@ -9,6 +9,6 @@ dashboards:
   - rawmid-app-club-advisors-feed
 ---
 
-Дневные столбцы по советникам. Ось — `report_date_utc`, шаг **Day**, разбивка — `advisor_id`, метрика — `SUM(committed_turns)`. Применение фильтра **«Период (UTC)»** проверяется после первого наполнения таблицы.
+Дневные столбцы по советникам. Ось — `report_date_utc`, шаг **Day**, разбивка — `advisor_id`, метрика — `SUM(committed_turns)`. Применение фильтра **«Период (UTC)»** подтверждено после первой загрузки.
 
 [Датасет № 61](../datasets/advisor_v3_daily.md) · [Дашборд № 19](../dashboards/rawmid-app-club-advisors-feed.md) · [Открыть чарт](http://81.200.152.123:8088/explore/?slice_id=167)

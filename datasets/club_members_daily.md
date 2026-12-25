@@ -22,4 +22,4 @@ used_by_charts:
 | Все участники Клуба | `MAX(club_members_total)` |
 | Действующие участники Клуба | `MAX(club_active_members)` |
 
-Датасет подключён к [чарту № 169](../charts/club-members-daily.md) на [дашборде № 19](../dashboards/rawmid-app-club-advisors-feed.md). Дата начала истории ожидает подтверждения по первой строке ADB.
+Датасет подключён к [чарту № 169](../charts/club-members-daily.md) на [дашборде № 19](../dashboards/rawmid-app-club-advisors-feed.md). Первая строка ADB — за 24 декабря 2026 года UTC. Применение фильтра **«Период (UTC)»** подтверждено.

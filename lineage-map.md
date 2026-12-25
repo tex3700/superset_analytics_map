@@ -242,9 +242,9 @@ YouTube Analytics API @rawmid + YouTube Data API videos.list
 
 MID → [workflow RAWMID App Daily Snapshot](ingestion/rawmid-app-daily-snapshot.md) → [adb.rawmid_app_daily_snapshot](tables/rawmid_app_daily_snapshot.md) → [датасет № 60](datasets/rawmid_app_daily_snapshot_v1.md) → [таблица № 156](charts/rawmid-app-snapshot-overview.md) и графики № 159–166 → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). В контрольной сверке есть снимок за 23 декабря 2026 года UTC.
 
-MID `oc_ai_advisor_v3_turn` → [этап `move_advisor_v3_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-метрик-советников-v3) → [`adb.advisor_v3_daily`](tables/advisor_v3_daily.md) → [датасет № 61](datasets/advisor_v3_daily.md) → [ходы № 167](charts/advisor-v3-committed-turns.md) и [дневные диалоги № 168](charts/advisor-v3-distinct-dialogs-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Первая сверка переноса ожидает штатного cron.
+MID `oc_ai_advisor_v3_turn` → [этап `move_advisor_v3_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-метрик-советников-v3) → [`adb.advisor_v3_daily`](tables/advisor_v3_daily.md) → [датасет № 61](datasets/advisor_v3_daily.md) → [ходы № 167](charts/advisor-v3-committed-turns.md) и [дневные диалоги № 168](charts/advisor-v3-distinct-dialogs-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Первая загрузка охватывает завершённые сутки по 23 декабря 2026 года UTC. Сверка 21–23 декабря по советникам совпала с MID.
 
-MID `customer` → [этап `move_club_members_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-численности-клуба) → [`adb.club_members_daily`](tables/club_members_daily.md) → [датасет № 62](datasets/club_members_daily.md) → [чарт № 169](charts/club-members-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Дата первой строки ожидает сверки после штатного cron.
+MID `customer` → [этап `move_club_members_daily` в cron CRM](ingestion/adb-cron-php.md#загрузка-численности-клуба) → [`adb.club_members_daily`](tables/club_members_daily.md) → [датасет № 62](datasets/club_members_daily.md) → [чарт № 169](charts/club-members-daily.md) → [дашборд № 19](dashboards/rawmid-app-club-advisors-feed.md). Первый замер в ADB подтверждён за 24 декабря 2026 года UTC.
 
 ## Когорты регистрации техники и повторные заказы
 
